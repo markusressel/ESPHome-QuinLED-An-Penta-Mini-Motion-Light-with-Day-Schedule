@@ -62,7 +62,8 @@ ota:
 
 api:
   reboot_timeout: 60min
-  password: !secret esphome_api_pass
+  encryption:
+    key: !secret api_encryption_key
 
 # === Sensors ===
 # Motion Sensor 1 on B3

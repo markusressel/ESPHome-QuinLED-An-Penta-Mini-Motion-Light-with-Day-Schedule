@@ -8,6 +8,11 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+  # the results of the linter
+  checks: write
+
 jobs:
   run-linters:
     name: Run linters
@@ -15,12 +20,14 @@ jobs:
 
     steps:
       - name: Check out Git repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Install ClangFormat
         run: sudo apt-get install -y clang-format
 
       - name: Run linters
-        uses: wearerequired/lint-action@v3
+        uses: wearerequired/lint-action@124229c6e2974984ba137c67a499ba28bfc33e33 # v3
         with:
           clang_format: true
